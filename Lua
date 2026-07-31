@@ -1,0 +1,88 @@
+local Players = game:GetService("Players")
+
+local player = Players.LocalPlayer
+
+-- Settings
+local autoClick = false
+local clickSpeed = 0.1 -- ยิ่งน้อยยิ่งเร็ว
+
+-- UI
+local gui = Instance.new("ScreenGui")
+gui.Name = "AutoClickUI"
+gui.Parent = player.PlayerGui
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0,250,0,180)
+frame.Position = UDim2.new(0.5,-125,0.5,-90)
+frame.BackgroundColor3 = Color3.fromRGB(30,30,30)
+frame.Parent = gui
+
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1,0,0,40)
+title.Text = "Auto Click"
+title.TextScaled = true
+title.BackgroundTransparency = 1
+title.TextColor3 = Color3.new(1,1,1)
+title.Parent = frame
+
+
+local toggle = Instance.new("TextButton")
+toggle.Size = UDim2.new(0,200,0,40)
+toggle.Position = UDim2.new(0.5,-100,0,50)
+toggle.Text = "เปิด Auto Click"
+toggle.Parent = frame
+
+
+local speed = Instance.new("TextBox")
+speed.Size = UDim2.new(0,200,0,40)
+speed.Position = UDim2.new(0.5,-100,0,100)
+speed.Text = "0.1"
+speed.PlaceholderText = "ความเร็ว"
+speed.Parent = frame
+
+
+
+-- Auto Click Loop
+task.spawn(function()
+	while true do
+		if autoClick then
+			
+			-- ใส่คำสั่งคลิกของเกมตรงนี้
+			-- ตัวอย่าง:
+			-- mouse click
+			print("Click!")
+
+		end
+		
+		task.wait(clickSpeed)
+	end
+end)
+
+
+
+-- เปิดปิด
+toggle.MouseButton1Click:Connect(function()
+
+	autoClick = not autoClick
+
+	if autoClick then
+		toggle.Text = "ปิด Auto Click"
+	else
+		toggle.Text = "เปิด Auto Click"
+	end
+
+end)
+
+
+
+-- เปลี่ยนความเร็ว
+speed.FocusLost:Connect(function()
+
+	local number = tonumber(speed.Text)
+
+	if number then
+		clickSpeed = math.clamp(number,0.01,5)
+	end
+
+end)
